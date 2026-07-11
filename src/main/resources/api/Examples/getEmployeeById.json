@@ -1,0 +1,10 @@
+{
+    "employeeId": 1001,
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@test.com",
+    "departmentId": 101,
+    "salary": 50000,
+    "status": "ACTIVE"
+
+}

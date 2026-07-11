@@ -1,0 +1,8 @@
+{
+  "employeeId": 1001,
+  "month": "2026-06",
+  "basicSalary": 50000,
+  "bonus": 5000,
+  "tax": 7500,
+  "netSalary": 47500
+}

@@ -1,0 +1,7 @@
+{
+  "batchId": "PAY202606001",
+  "status": "COMPLETED",
+  "totalRecords": 500,
+  "successCount": 495,
+  "failureCount": 5
+}

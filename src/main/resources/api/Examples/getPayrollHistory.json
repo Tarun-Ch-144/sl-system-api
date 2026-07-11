@@ -1,0 +1,12 @@
+[
+  {
+    "employeeId": 1001,
+    "month": "2026-05",
+    "netSalary": 47000
+  },
+  {
+    "employeeId": 1001,
+    "month": "2026-06",
+    "netSalary": 47500
+  }
+]

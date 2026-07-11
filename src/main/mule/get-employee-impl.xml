@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	
+	<sub-flow name="get-employee-impl-sub_flow" doc:id="d92ee690-60b2-4026-963c-5a3b3ef2b990" >
+		<logger level="INFO" doc:name="Logger" doc:id="7d4eb933-343e-4310-be3f-585b92f9933f" />
+		<choice doc:name="Choice" doc:id="3a328034-3692-4124-84f8-0f0f528e169f" >
+			<when expression="#[!isEmpty(vars.employeeId)]">
+				<ee:transform doc:name="Transform Message" doc:id="f54ef79f-4334-4563-9abd-43b02a6853d8">
+					<ee:message>
+					</ee:message>
+					<ee:variables >
+						<ee:set-variable variableName="query" ><![CDATA["SELECT Id,Name,ShippingAddress,Phone FROM Account where Id= " ++ "'" ++ vars.employeeId ++ "'"]]></ee:set-variable>
+					</ee:variables>
+				</ee:transform>
+				<salesforce:query doc:name="Query by empid" doc:id="46d6a32d-88a5-4f00-b77c-fd119c3a5afb" config-ref="Salesforce_Config">
+			<salesforce:salesforce-query><![CDATA[:sfdcQuery]]></salesforce:salesforce-query>
+					<salesforce:parameters ><![CDATA[#[output application/java
+---
+{
+	"sfdcQuery" : vars.query
+}]]]></salesforce:parameters>
+		</salesforce:query>
+			</when>
+			<otherwise >
+				<salesforce:query doc:name="Query for all emp" doc:id="0c901455-669e-4459-bb9a-c9e11722a3f5" config-ref="Salesforce_Config" >
+					<salesforce:salesforce-query ><![CDATA[SELECT Id,Name,ShippingAddress,Phone FROM Account]]></salesforce:salesforce-query>
+				</salesforce:query>
+			</otherwise>
+		</choice>
+		<ee:transform doc:name="Transform Message" doc:id="ffd875c9-d043-42f6-91d8-c4ca5086c6da" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload default []]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</sub-flow>
+</mule>

@@ -1,0 +1,14 @@
+[
+  {
+    "employeeId": 1001,
+    "firstName": "John",
+    "lastName": "Doe",
+    "departmentId": 101
+  },
+  {
+    "employeeId": 1002,
+    "firstName": "Mike",
+    "lastName": "Smith",
+    "departmentId": 102
+  }
+]
