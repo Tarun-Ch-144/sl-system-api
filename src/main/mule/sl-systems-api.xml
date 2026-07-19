@@ -144,6 +144,7 @@ output application/json
             </ee:variables>
         </ee:transform>
         <logger level="INFO" message="delete:\employees\(employeeId):application\json:sl-systems-api-config" />
+		<flow-ref doc:name="delete-employee-implFlow" doc:id="34adb90c-6cb2-4c0e-a62f-dc358ff87322" name="delete-employee-implFlow"/>
     </flow>
     <flow name="get:\batch\(batchId):application\json:sl-systems-api-config">
         <ee:transform doc:name="Transform Message">
@@ -153,7 +154,7 @@ output application/json
         </ee:transform>
         <logger level="INFO" message="get:\batch\(batchId):application\json:sl-systems-api-config" />
     </flow>
-    <flow name="get:\departments:application\json:sl-systems-api-config">
+	<flow name="get:\departments:application\json:sl-systems-api-config">
         <logger level="INFO" message="get:\departments:application\json:sl-systems-api-config" />
     </flow>
     <flow name="get:\employees\(employeeId):sl-systems-api-config">
@@ -180,30 +181,10 @@ output application/json
         <logger level="INFO" message="get:\payroll:application\json:sl-systems-api-config" />
     </flow>
     <flow name="post:\departments:application\json:sl-systems-api-config">
-        <ee:transform doc:name="Transform Message">
-            <ee:message>
-                <ee:set-payload><![CDATA[%dw 2.0
-output application/json
----
-{
-  departmentId: 101,
-  message: "Department created successfully"
-} as Object {encoding: "UTF-8", mediaType: "application/json"}]]></ee:set-payload>
-            </ee:message>
-        </ee:transform>
+		<flow-ref doc:name="post-department-implFlow" doc:id="f1ea6d7d-c466-46a1-ae35-d67016e25ca1" name="post-department-implFlow"/>
     </flow>
     <flow name="post:\employees:application\json:sl-systems-api-config">
-        <ee:transform doc:name="Transform Message">
-            <ee:message>
-                <ee:set-payload><![CDATA[%dw 2.0
-output application/json
----
-{
-  employeeId: 1001,
-  message: "Employee created successfully"
-} as Object {encoding: "UTF-8", mediaType: "application/json"}]]></ee:set-payload>
-            </ee:message>
-        </ee:transform>
+		<flow-ref doc:name="post-emp-impl-sub-flow" doc:id="3001a3d9-7a64-4e57-978b-a7ace48497b9" name="post-emp-impSub_Flow"/>
     </flow>
     <flow name="post:\payroll\process:application\json:sl-systems-api-config">
         <ee:transform doc:name="Transform Message">
@@ -258,6 +239,7 @@ output application/json
 ] as Array {encoding: "UTF-8", mediaType: "application/json"}]]></ee:set-payload>
             </ee:message>
         </ee:transform>
+		<flow-ref doc:name="Flow Reference" doc:id="102f57b3-714c-42f2-8507-21cc297ea851" name="get-departments-implSub_Flow"/>
     </flow>
     <flow name="get:\employees:sl-systems-api-config">
 		<flow-ref doc:name="get-employee-impl-sub_flow" doc:id="a541e4d9-8130-4d08-ac32-6db7f8f3077d" name="get-employee-impl-sub_flow"/>

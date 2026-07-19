@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd">
+	<flow name="delete-employee-implFlow" doc:id="831ed906-64b0-47da-938f-4879c45f412c">
+		<logger level="INFO" doc:name="Logger" doc:id="b780e086-3a42-4185-aaee-a71507dcaf8b" />
+		<ee:transform doc:name="Transform Message" doc:id="80dc2270-2dff-43e2-a1fc-5de412970736" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[vars.employeeId ]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<salesforce:delete doc:name="Delete" doc:id="4e254301-0546-4bda-99dc-0063e26ae76d" config-ref="Salesforce_Config">
+			<salesforce:ids ><![CDATA[#[[payload as String]]]]></salesforce:ids>
+		</salesforce:delete>
+	</flow>
+</mule>
