@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="post-emp-impSub_Flow" doc:id="0b82ea5e-cd59-42fd-9e3d-507b4f1ea29c" >
+		<logger level="INFO" doc:name="Logger" doc:id="8f6daf80-241e-4436-9925-c87b2e4ea09c" />
+		<ee:transform doc:name="Transform Message" doc:id="c34a8e80-0a1a-438a-8949-a2b9c8a3a1fc" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/java
+---
+[{
+	Name: payload.firstName,
+	lastName__c: payload.lastName,
+	email__c: payload.email,
+	DepartmentId__c: payload.departmentId,
+	Salary__c: payload.salary,
+	LastModifiedById: payload.lastModified
+}]]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<salesforce:create type="Account" doc:name="Create" doc:id="ab8ab560-fa88-4cd6-86e3-6bde09f43253" config-ref="Salesforce_Config"/>
+		<ee:transform doc:name="Transform Message" doc:id="f9a727bb-6668-4398-b84b-86b93866bb4c" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</sub-flow>
+</mule>
