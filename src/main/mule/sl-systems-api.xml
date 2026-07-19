@@ -175,10 +175,11 @@ output application/json
                 <ee:set-variable variableName="employeeId">attributes.uriParams.'employeeId'</ee:set-variable>
             </ee:variables>
         </ee:transform>
-        <logger level="INFO" message="get:\payroll\(employeeId):application\json:sl-systems-api-config" />
+		<logger level="INFO" message="get:\payroll\(employeeId):application\json:sl-systems-api-config" />
     </flow>
     <flow name="get:\payroll:application\json:sl-systems-api-config">
         <logger level="INFO" message="get:\payroll:application\json:sl-systems-api-config" />
+		<flow-ref doc:name="get-payroll-implSub_Flow" doc:id="259af0af-a94f-4122-a1d2-d30e401c0aaa" name="get-payroll-implSub_Flow"/>
     </flow>
     <flow name="post:\departments:application\json:sl-systems-api-config">
 		<flow-ref doc:name="post-department-implFlow" doc:id="f1ea6d7d-c466-46a1-ae35-d67016e25ca1" name="post-department-implFlow"/>
@@ -187,18 +188,7 @@ output application/json
 		<flow-ref doc:name="post-emp-impl-sub-flow" doc:id="3001a3d9-7a64-4e57-978b-a7ace48497b9" name="post-emp-impSub_Flow"/>
     </flow>
     <flow name="post:\payroll\process:application\json:sl-systems-api-config">
-        <ee:transform doc:name="Transform Message">
-            <ee:message>
-                <ee:set-payload><![CDATA[%dw 2.0
-output application/json
----
-{
-  batchId: "PAY202606001",
-  status: "STARTED",
-  message: "Payroll batch initiated"
-} as Object {encoding: "UTF-8", mediaType: "application/json"}]]></ee:set-payload>
-            </ee:message>
-        </ee:transform>
+		<flow-ref doc:name="post-payroll-implSub_Flow" doc:id="f31b97e7-f5ed-4a8e-b4c8-0a9c0bd5acb7" name="post-payroll-implSub_Flow"/>
     </flow>
     <flow name="get:\batch\(batchId):sl-systems-api-config">
         <ee:transform doc:name="Transform Message">

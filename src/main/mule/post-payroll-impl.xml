@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd">
+	<sub-flow name="post-payroll-implSub_Flow" doc:id="951d32a7-386d-455c-9578-c77ebbee5de9" >
+		<logger level="INFO" doc:name="Logger" doc:id="310384b6-9e98-435c-a83d-d31f58947a3e" />
+		<ee:transform doc:name="Transform Message" doc:id="7485a41f-c162-41e6-a705-8710676ff690" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/java
+---
+[
+    {
+employeeId__c: payload.employeeId,
+Month__c: payload.month,
+BasicSalary__c: payload.basicSalary,
+bonus__c: payload.bonus,
+tax__c: payload.tax,
+netSalary__c: payload.netSalary
+    }
+]]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<salesforce:create doc:name="Create" doc:id="d7e13149-83c7-428d-a74a-ab47f2a3b91d" config-ref="Salesforce_Config" type="Payroll__c"/>
+		<ee:transform doc:name="Transform Message" doc:id="74971373-4c55-41f6-9227-6b06dd209208" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</sub-flow>
+</mule>
