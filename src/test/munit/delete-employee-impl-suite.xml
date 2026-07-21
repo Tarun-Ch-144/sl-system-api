@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="delete-employee-impl-suite.xml" />
+	<munit:test name="delete-employee-implFlow-test" doc:id="429887b2-ed71-43d4-a486-b846f38d34ba" >
+		<munit:behavior >
+			<munit:set-event doc:name="Set Input" doc:id="f6621f0d-8944-493b-bd09-bcd82a5a4200" >
+				<munit:payload value="#[output application/json --- readUrl('classpath://deleteemployeeimplFlowtest\set-event_payload.dwl')]" encoding="UTF-8" mediaType="application/json" />
+				<munit:attributes value="#[readUrl('classpath://deleteemployeeimplFlowtest\set-event_attributes.dwl')]" />
+				<munit:variables >
+					<munit:variable key="outboundHeaders" value="#[readUrl('classpath://deleteemployeeimplFlowtest\set-event_variable_.dwl')]" />
+					<munit:variable key="employeeId" value="#[output application/java --- readUrl('classpath://deleteemployeeimplFlowtest\set-event_variable_1.dwl')]" encoding="UTF-8" mediaType="application/java" />
+				</munit:variables>
+			</munit:set-event>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to delete-employee-implFlow" doc:id="9c126bf9-d90c-4d0f-9133-72bca06b908f" name="delete-employee-implFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert doc:name="Assert payload" doc:id="d07e1ad5-a290-400b-b76b-19bd1e8e2d04" message="The payload does not match">
+				<munit-tools:that ><![CDATA[#[%dw 2.0
+import deleteemployeeimplFlowtest::assert_expression_payload
+---
+assert_expression_payload::main({payload: payload, attributes: attributes, vars: vars})]]]></munit-tools:that>
+			</munit-tools:assert>
+		</munit:validation>
+	</munit:test>
+
+
+</mule>
