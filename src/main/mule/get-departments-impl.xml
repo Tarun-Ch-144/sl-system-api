@@ -8,7 +8,7 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 	<sub-flow name="get-departments-implSub_Flow" doc:id="cbec89c2-7502-4487-b675-e1ce88eccc60" >
 		<logger level="INFO" doc:name="Logger" doc:id="66a8120a-51d0-4155-8552-d40443360e6d" />
 		<salesforce:query doc:name="Query" doc:id="8eab3ba0-0011-46ee-addc-4101f5acc081" config-ref="Salesforce_Config">
-			<salesforce:salesforce-query ><![CDATA[SELECT Id,departmentId__c,depaartmentName__c FROM Department__c]]></salesforce:salesforce-query>
+			<salesforce:salesforce-query ><![CDATA[SELECT departmentId__c,departmentName__c FROM Department__c]]></salesforce:salesforce-query>
 		</salesforce:query>
 		<ee:transform doc:name="Transform Message" doc:id="7b6e635f-f176-4561-95c7-55b250df645b" >
 			<ee:message >
